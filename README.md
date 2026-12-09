@@ -11,7 +11,18 @@ Use it for payroll, grants, contractor milestones, or team vesting, without trus
 | Stream realm | `gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle2` |
 | Vesting math package | `gno.land/p/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/vesting` |
 
-Open the realm in gnoweb at `/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle2` on the Onyx testnet host. The home page lists streams with status badges and progress bars, and each stream page shows the exact commands to claim or cancel it.
+Deployment transactions on `onyx-1`:
+
+- Vesting package: `GiRxssYg5pDetnawfBNw+YKOBLlQjcNp+kF5lUld3qc=`
+- Stream realm (`trickle2`): `SAh23CHngEUx/w2/yNkSsvgkUc36AorIKEFA9H6Niek=`
+
+Read the live dashboard straight from the Onyx RPC (no wallet needed):
+
+```
+gnokey query vm/qrender -data "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle2:" -remote https://rpc.onyx.testnets.gno.land:443
+```
+
+The home page lists streams with status badges and progress bars, and each stream page (`...trickle2:stream/1`) shows the exact commands to claim or cancel it.
 
 > An earlier build of the same realm is at `.../r/.../trickle`. Deployed Gno packages are permanent, so the polished dashboard went to `trickle2`. The money logic is identical.
 
