@@ -8,23 +8,22 @@ Use it for payroll, grants, contractor milestones, or team vesting, without trus
 
 | Piece | Path |
 |---|---|
-| Stream realm | `gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle2` |
+| Stream realm | `gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3` |
 | Vesting math package | `gno.land/p/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/vesting` |
 
-Deployment transactions on `onyx-1`:
-
-- Vesting package: `GiRxssYg5pDetnawfBNw+YKOBLlQjcNp+kF5lUld3qc=`
-- Stream realm (`trickle2`): `SAh23CHngEUx/w2/yNkSsvgkUc36AorIKEFA9H6Niek=`
+Deployment transaction of the vesting package on `onyx-1`: `GiRxssYg5pDetnawfBNw+YKOBLlQjcNp+kF5lUld3qc=`
 
 Read the live dashboard straight from the Onyx RPC (no wallet needed):
 
 ```
-gnokey query vm/qrender -data "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle2:" -remote https://rpc.onyx.testnets.gno.land:443
+gnokey query vm/qrender -data "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3:" -remote https://rpc.onyx.testnets.gno.land:443
 ```
 
-The home page lists streams with status badges and progress bars, and each stream page (`...trickle2:stream/1`) shows the exact commands to claim or cancel it.
+The home page lists streams with status badges and progress bars, and each stream page (`...trickle3:stream/1`) shows the exact commands to claim or cancel it.
 
-> An earlier build of the same realm is at `.../r/.../trickle`. Deployed Gno packages are permanent, so the polished dashboard went to `trickle2`. The money logic is identical.
+Open the live dashboard in your browser: <https://onyx.testnets.gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3>
+
+> Earlier builds of the same realm are at `.../trickle` and `.../trickle2`. Deployed Gno packages are permanent, so each dashboard improvement went to a new path. The money logic is identical in all three, and `trickle3` is the current one.
 
 ## How it works
 
@@ -68,7 +67,7 @@ A small, pure, importable package with no dependencies. It holds the unlock math
 ## Testing
 
 - `p/vesting`: 10 tests (validation, linear unlock, cliff edges, rounding, very large amounts, monotonic and bounded unlock, claimable, fund conservation, cancel before the cliff).
-- `r/trickle2`: 9 tests (create and input rejection, claim rules, exact claim amounts, cancel split, cancel after a partial claim, cancel before the cliff, cancel on a finished stream, dashboard rendering). Rejections are checked with `revive`, so each one must really abort.
+- `r/trickle3`: 9 tests (create and input rejection, claim rules, exact claim amounts, cancel split, cancel after a partial claim, cancel before the cliff, cancel on a finished stream, dashboard rendering). Rejections are checked with `revive`, so each one must really abort.
 
 Run them with `gno test -v .` in each package folder.
 
@@ -79,19 +78,19 @@ Run them with `gno test -v .` in each package folder.
 Create a stream (5 GNOT, no cliff, 2000 blocks):
 
 ```
-gnokey maketx call -pkgpath "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle2" -func CreateStream -args <recipient-address> -args 0 -args 2000 -send 5000000ugnot -gas-fee 1000000ugnot -gas-wanted 20000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <your-key>
+gnokey maketx call -pkgpath "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3" -func CreateStream -args <recipient-address> -args 0 -args 2000 -send 5000000ugnot -gas-fee 1000000ugnot -gas-wanted 20000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <your-key>
 ```
 
 Read the dashboard:
 
 ```
-gnokey query vm/qrender -data "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle2:stream/1" -remote https://rpc.onyx.testnets.gno.land:443
+gnokey query vm/qrender -data "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3:stream/1" -remote https://rpc.onyx.testnets.gno.land:443
 ```
 
 Claim as the recipient:
 
 ```
-gnokey maketx call -pkgpath "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle2" -func Claim -args 1 -gas-fee 1000000ugnot -gas-wanted 20000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <recipient-key>
+gnokey maketx call -pkgpath "gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3" -func Claim -args 1 -gas-fee 1000000ugnot -gas-wanted 20000000 -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <recipient-key>
 ```
 
 Get test GNOT from faucet.gno.land.
@@ -101,7 +100,8 @@ Get test GNOT from faucet.gno.land.
 ```
 p/vesting/    pure unlock math + tests
 r/trickle/    first deployment (same logic, plain dashboard)
-r/trickle2/   current realm + tests (polished dashboard)
+r/trickle2/   second deployment (progress bars and badges)
+r/trickle3/   current realm + tests (explanatory dashboard)
 gnowork.toml  lets Gno tools resolve the local packages
 ```
 
