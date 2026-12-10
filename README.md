@@ -1,8 +1,53 @@
-# Trickle
+<p align="center">
+  <img src="assets/banner.png" alt="Trickle: pay over time, on-chain" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/Nn6nUdBBWys"><img alt="Demo video" src="https://img.shields.io/badge/demo-watch%20on%20YouTube-ff0033?logo=youtube&logoColor=white"></a>
+  <a href="https://onyx.testnets.gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3"><img alt="Live on Onyx testnet" src="https://img.shields.io/badge/live-Onyx%20testnet-7c9cff"></a>
+  <img alt="Built on Gno.land" src="https://img.shields.io/badge/built%20on-Gno.land-2dd4bf">
+  <img alt="19 tests passing" src="https://img.shields.io/badge/tests-19%20passing-2dd4bf">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-lightgrey"></a>
+</p>
 
 **Pay over time, on-chain.** Trickle is a streaming and vesting payments realm built on Gno.land and deployed to the Gno.land Onyx testnet. A sender locks GNOT for a recipient. The funds unlock block by block, the recipient claims whatever has unlocked, and the sender can cancel to take back the part that has not.
 
 Use it for payroll, grants, contractor milestones, or team vesting, without trusting anyone to remember to pay.
+
+> Submission for the Gnome Tavern Hackathon. Trickle is an independent project and is not affiliated with or endorsed by Gno.land.
+
+## Demo
+
+<p align="center">
+  <a href="https://youtu.be/Nn6nUdBBWys">
+    <img src="assets/demo-thumbnail.png" alt="Watch the 95-second Trickle demo on YouTube" width="720">
+  </a>
+</p>
+
+A 95-second walkthrough on the live testnet deployment: create a stream, watch it unlock, claim, cancel, and the test run. [Watch it on YouTube](https://youtu.be/Nn6nUdBBWys).
+
+## Quick links
+
+| | |
+|---|---|
+| Live dashboard | [onyx.testnets.gno.land/r/.../trickle3](https://onyx.testnets.gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3) |
+| Demo video | [youtu.be/Nn6nUdBBWys](https://youtu.be/Nn6nUdBBWys) |
+| Stream realm | `gno.land/r/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/trickle3` |
+| Vesting package | `gno.land/p/g1t44400xxdq5a4w4mf7z95jl2qwretpetnvrng4/vesting` |
+| Network | Onyx testnet, chain ID `onyx-1` |
+
+## Life of a stream
+
+```mermaid
+flowchart LR
+    A["Sender creates a stream<br/>and locks GNOT"] --> B{"Cliff reached?"}
+    B -- no --> C["Nothing unlocked yet"]
+    C --> B
+    B -- yes --> D["Funds unlock<br/>every block"]
+    D --> E["Recipient claims<br/>what has unlocked"]
+    D --> F["Sender cancels"]
+    F --> G["Recipient keeps the unlocked part<br/>Sender gets the rest back"]
+```
 
 ## Live deployment (Onyx testnet, chain ID `onyx-1`)
 
@@ -102,6 +147,7 @@ p/vesting/    pure unlock math + tests
 r/trickle/    first deployment (same logic, plain dashboard)
 r/trickle2/   second deployment (progress bars and badges)
 r/trickle3/   current realm + tests (explanatory dashboard)
+assets/       logo, banner and demo thumbnail
 gnowork.toml  lets Gno tools resolve the local packages
 ```
 
